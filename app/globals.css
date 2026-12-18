@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Biomedical palette — light */
+  --color-navy: #102a43;
+  --color-navy-deep: #0b1f33;
+  --color-teal: #087e8b;
+  --color-teal-soft: #d9f0ee;
+  --color-ink: #172b3a;
+  --color-ink-soft: #657786;
+  --color-line: #dce5ea;
+  --color-mint: #3a9278;
+  --color-paper: #f5f8fa;
+  --color-paper-alt: #eaf0f3;
+  --color-surface: #ffffff;
+
+  /* Dark theme surfaces */
+  --color-night: #0b1f33;
+  --color-night-raise: #12293d;
+  --color-night-line: #1e3a52;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-ecg: ecg-dash 3.2s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes ecg-dash {
+    to {
+      stroke-dashoffset: -1200;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+}
+
+:root {
+  --background: #f5f8fa;
+  --foreground: #172b3a;
+}
+
+.dark {
+  --background: #0b1f33;
+  --foreground: #e6eef4;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #087e8b;
+  color: #fff;
+}
+
+/* Subtle grid texture used behind hero / section accents */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(8 126 139 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(8 126 139 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.dark .bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(217 240 238 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(217 240 238 / 0.04) 1px, transparent 1px);
+}
+
+/* Thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8c9d4;
+  border-radius: 8px;
+  border: 2px solid var(--background);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #23405a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
